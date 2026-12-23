@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12502a">
+<title>Understand Market With Gautam</title>
+<meta name="description" content="Market kyun bhaga, kyun gira? Chart par ungli chalao aur wajah samjho.">
+<link rel="icon" href="gautam.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#12502a;--sun:#ffc928;--ink:#17231b;--soft:#5a675e;--line:#c9d0cb;--hot:#e4572e}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:var(--ink);font:400 16px/1.38 Gabarito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:460px;margin:auto;min-height:100svh;display:flex;flex-direction:column}
+.hero{background:var(--green);color:#fff;padding:18px 18px 22px;border-radius:0 0 30px 30px}
+.who{display:flex;align-items:center;gap:13px}
+.who .me{width:84px;height:84px;border-radius:50%;border:3px solid var(--sun);flex:none}
+.who p{font-weight:700;font-size:20px;line-height:1.12}
+.who .lg{margin-left:auto;width:64px;height:auto;border-radius:9px;flex:none}
+h1{font-size:clamp(33px,10vw,43px);line-height:1;font-weight:800;letter-spacing:-.02em;margin:16px 0 6px;text-wrap:balance}
+.sub{color:#d5e6da;font-size:17px;margin-bottom:16px}
+#join{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 10px 8px 18px;border:0;border-radius:99px;background:var(--sun);color:#1c1a08;font:800 20px/1.12 Gabarito,sans-serif;text-align:left;cursor:pointer;animation:ring 2s infinite}
+#join small{display:block;font-weight:500;font-size:14px}
+#join i{margin-left:auto;width:46px;height:46px;border-radius:50%;background:#1c1a08;display:grid;place-items:center;flex:none}
+#join svg{width:22px;color:var(--sun)}#join:active{transform:scale(.98)}
+@keyframes ring{0%{box-shadow:0 0 0 0 #ffc928b0}70%,to{box-shadow:0 0 0 14px #ffc92800}}
+#msg{font-size:14px;text-align:center}#msg:not(:empty){margin-top:8px}
+.day{padding:16px 18px 0}
+.cue{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cue h2{font-size:18px;font-weight:700}.cue span{font-size:13px;color:var(--soft)}
+.plot{position:relative;margin-top:4px;touch-action:pan-y}
+.plot svg{display:block;width:100%;height:clamp(118px,25svh,250px);overflow:visible}
+.plot input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.plot:has(input:focus-visible){outline:3px solid var(--green);outline-offset:3px;border-radius:10px}
+.why{display:grid;grid-template-columns:auto 1fr;gap:0 12px;min-height:74px;align-items:start;margin-top:6px}
+.why time{font-weight:800;font-size:20px;color:var(--hot);font-variant-numeric:tabular-nums;min-width:52px}
+.why b{font-size:20px;font-weight:800;line-height:1.35}.why p{grid-column:2;color:#37443b}
+footer{margin-top:auto;padding:10px 18px calc(12px + env(safe-area-inset-bottom));font-size:12.5px;line-height:1.4;color:var(--soft)}footer a{color:inherit;font-weight:700}
+#join:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-height:700px){.hero{padding:12px 16px 16px}.who .me{width:68px;height:68px}h1{font-size:31px;margin-top:10px}.sub{font-size:16px;margin-bottom:11px}#join{min-height:58px}.day{padding-top:11px}.plot svg{height:118px}.why{min-height:70px}footer{padding-top:4px}}
+@media(prefers-reduced-motion:reduce){#join{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<div class="who"><img class="me" src="gautam.webp" width="84" height="84" alt="Gautam Jha"><p>Understand Market With Gautam</p><img class="lg" src="logo.webp" width="64" height="38" alt="Stock Learners"></div>
+<h1>Market kyun bhaga, kyun gira?</h1>
+<p class="sub">Sirf dekho mat, wajah samjho.</p>
+<button id="join"><span>Request to Join Channel<small>Telegram par market samjhein</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button><p id="msg" role="status"></p>
+</section>
+<section class="day">
+<div class="cue"><h2>Chart par ungli chalao</h2><span>Example din</span></div>
+<div class="plot"><svg id="pic" viewBox="0 0 324 140" preserveAspectRatio="none" aria-hidden="true"></svg><input id="t" type="range" min="0" max="100" value="0" aria-label="Din ka samay chunein"></div>
+<div class="why" aria-live="polite"><time id="tm"></time><b id="ti"></b><p id="tx"></p></div>
+</section>
+<footer>Sirf education ke liye. Koi buy/sell tip ya return ki guarantee nahi. Share market mein paisa doobne ka risk hota hai. Ads managed by <a href="https://t.me/srsagency" rel="noopener">SRS Tech Agency</a></footer>
+</main>
+<script>
+const PIXEL_ID="1868403707825812", TELEGRAM_LINK="https://t.me/+8aqk1hQfPfwxMTVl", EVENT="Subscribe";
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',PIXEL_ID);fbq('track','PageView');
+const $=i=>document.getElementById(i),c=n=>(document.cookie.match('(?:^|; )'+n+'=([^;]*)')||[])[1];
+// one example trading day: [start %, title, reason]
+const E=[[0,'Tezi ke saath khula','Raat ko global market upar the, isliye yahan bhi khareedari se shuruaat hui.'],[21,'Munafa vasooli','Subah kharidne walon ne profit nikala, isliye price neeche aaya.'],[41,'Market ruk gaya','Buyers aur sellers barabar hain. Price ek chhoti range mein ghoom raha hai.'],[60,'Support toota','Kai logon ke stop loss ek saath lage, isliye giravat tez ho gayi.'],[80,'Wapas sambhla','Neeche ke daam par naye buyers aaye aur market ne recovery ki.']];
+const key=[[0,72],[9,38],[20,18],[30,46],[41,62],[47,54],[53,64],[60,57],[70,104],[80,124],[90,92],[100,70]];
+const base=p=>{let i=1;while(key[i][0]<p)i++;const [a,b]=key[i-1],[c2,d]=key[i];return b+(d-b)*(p-a)/(c2-a)},yy=p=>base(p)+Math.sin(p*1.9)*3+Math.sin(p*4.3)*2;
+const X=p=>8+p*3.08,seg=(a,b)=>{let s='';for(let p=a;p<=b;p++)s+=(s?'L':'M')+X(p).toFixed(1)+' '+yy(p).toFixed(1);return s};
+$('pic').innerHTML=`<path d="${seg(0,100)}" fill="none" stroke="#c9d0cb" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path id="hot" fill="none" stroke="#e4572e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path id="vl" stroke="#17231b" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path id="d1" stroke="#17231b" stroke-width="22" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path id="d2" stroke="#ffc928" stroke-width="13" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+let last=-1;function set(p){let k=E.length-1;while(E[k][0]>p)k--;$('hot').setAttribute('d',seg(E[k][0],E[k+1]?E[k+1][0]:100));$('vl').setAttribute('d',`M${X(p)} 4V136`);const dot=`M${X(p)} ${yy(p)}h.01`;$('d1').setAttribute('d',dot);$('d2').setAttribute('d',dot);
+const m=555+Math.round(p*3.75/5)*5,h=Math.floor(m/60);$('tm').textContent=(h>12?h-12:h)+':'+String(m%60).padStart(2,'0');$('t').setAttribute('aria-valuetext',$('tm').textContent+', '+E[k][1]);if(k!==last){$('ti').textContent=E[k][1];$('tx').textContent=E[k][2];last=k}}
+set(0);let auto=!matchMedia('(prefers-reduced-motion:reduce)').matches;$('t').oninput=e=>{auto=false;set(+e.target.value)};$('t').onpointerdown=()=>{auto=false};
+// demo sweep on load so people see that the chart moves
+let t0;const run=t=>{if(!auto)return;t0??=t;const q=Math.min(1,(t-t0-700)/3600);if(q>0){const p=Math.round(70*(q<.5?2*q*q:1-2*(1-q)**2));$('t').value=p;set(p)}if(q<1)requestAnimationFrame(run)};requestAnimationFrame(run);
+// Bot connected: server sends Subscribe on the real join request. Bot not connected yet: Subscribe fires on click.
+const store={get(){try{return localStorage.getItem('v')}catch(e){return null}},set(v){try{localStorage.setItem('v',v)}catch(e){}}};let sent=false;
+$('join').onclick=async()=>{const b=$('join');b.disabled=true;$('msg').textContent='Telegram khul raha hai...';let link=TELEGRAM_LINK,wait=0;
+try{const r=await fetch('/api/link',{method:'POST',signal:AbortSignal.timeout(4000),headers:{'content-type':'application/json'},body:JSON.stringify({vid:store.get(),fbclid:new URLSearchParams(location.search).get('fbclid'),fbc:c('_fbc'),fbp:c('_fbp')})});const d=await r.json();if(d.link)link=d.link;if(d.vid)store.set(d.vid);if(d.error==='setup'&&!sent){fbq('track',EVENT);sent=true;wait=350}}catch(e){}
+setTimeout(()=>{location.href=link},wait);setTimeout(()=>{b.disabled=false;$('msg').textContent=''},2000)};
+</script>
+</body></html>
