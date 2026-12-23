@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gautam Learner</title>
+<meta name="description" content="Candlestick patterns ko flashcards se seekhein.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Cpath d='M16 5v22' stroke='%23ffcf33' stroke-width='2'/%3E%3Crect x='11' y='7' width='10' height='8' fill='%23ffcf33'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--sun:#ffcf33;--ink:#161616;--up:#0b8f5a;--down:#d8402f}
+*{box-sizing:border-box;margin:0}
+body{background:var(--sun);color:var(--ink);font:400 16px/1.4 Hind,system-ui,sans-serif;min-height:100svh;display:grid;justify-items:center;overflow-x:hidden}
+main{width:100%;max-width:440px;min-height:100svh;padding:20px 20px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;text-align:center}
+.name{font:800 20px/1 "Baloo 2",sans-serif;display:inline-block;background:var(--ink);color:var(--sun);padding:9px 16px 6px;border-radius:99px}
+h1{font:800 clamp(34px,10.5vw,46px)/.98 "Baloo 2",sans-serif;letter-spacing:-.02em;text-wrap:balance;margin:14px 0 6px}
+.sub{font-size:16px}
+#join{width:100%;min-height:62px;border:0;border-radius:18px;background:var(--ink);color:#fff;font:800 21px/1.1 "Baloo 2",sans-serif;cursor:pointer;animation:tw 1.5s ease-in-out infinite}
+#join small{display:block;font:400 14px/1.3 Hind,sans-serif;color:var(--sun)}
+@keyframes tw{50%{transform:scale(1.025);box-shadow:0 0 0 7px #fff9}}
+#msg{min-height:20px;font-size:14px;margin-top:6px}
+.deck{position:relative;width:250px;height:226px;margin:0 auto;perspective:900px}
+.deck::before,.deck::after{content:"";position:absolute;inset:0;border-radius:20px;background:#fff;border:2px solid var(--ink)}
+.deck::before{transform:rotate(-7deg)}.deck::after{transform:rotate(5deg)}
+#card{position:absolute;inset:0;z-index:1;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;transform-style:preserve-3d;transition:transform .5s}
+#card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border:2px solid var(--ink);border-radius:20px;background:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 18px}
+.back{transform:rotateY(180deg)}
+.face b{font:800 25px/1.1 "Baloo 2",sans-serif}.face svg{height:118px;width:150px}.face small{font-size:14px;color:#555}
+button:focus-visible{outline:3px solid var(--down);outline-offset:4px}
+.next{margin-top:18px;min-height:44px;padding:0 18px;background:none;border:2px solid var(--ink);border-radius:99px;font:600 15px Hind,sans-serif;color:inherit;cursor:pointer}
+footer{font-size:12.5px;line-height:1.4}footer a{color:inherit;font-weight:600}
+@media(max-height:700px){.deck{height:178px;width:230px}.face svg{height:84px}main{padding-top:14px;gap:8px}h1{font-size:33px;margin-top:9px}}
+@media(prefers-reduced-motion:reduce){#join{animation:none}#card{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header><p class="name">Gautam Learner</p><h1>Candle dekho, market samjho</h1><p class="sub">Learn candlestick patterns, ek card ek baar mein</p></header>
+<div><button id="join">Request to Join Channel<small>Telegram par seekhna shuru karein</small></button><p id="msg" role="status"></p></div>
+<section aria-label="Candlestick flashcards"><div class="deck"><button id="card" aria-live="polite"><span class="face"><svg id="pic" viewBox="0 0 150 118" aria-hidden="true"></svg><b id="nm"></b><small>Matlab jaanne ke liye tap karein</small></span><span class="face back"><b id="nm2"></b><span id="mean"></span></span></button></div><button class="next" id="next">Agla card</button></section>
+<footer>Sirf education ke liye. Koi buy/sell tip ya return ki guarantee nahi. Share market mein paisa doobne ka risk hota hai.<br>Ads managed by <a href="https://t.me/srsagency" rel="noopener">SRS Tech Agency</a></footer>
+</main>
+<script>
+const PIXEL_ID="2442163356594505", TELEGRAM_LINK="https://t.me/+pOGcyGvlpU05ZGE1", EVENT="Subscribe";
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',PIXEL_ID);fbq('track','PageView');
+const $=i=>document.getElementById(i),c=n=>(document.cookie.match('(?:^|; )'+n+'=([^;]*)')||[])[1];
+// flashcards: [x, high, bodyTop, bodyBottom, low, up?]
+const cards=[["Hammer",[[75,24,28,48,108,1]],"Girawat ke baad bane to dikhata hai ki buyers wapas aane ki koshish kar rahe hain."],["Doji",[[75,12,57,61,106,1]],"Open aur close lagbhag barabar. Market abhi faisla nahi kar paa raha."],["Bullish Engulfing",[[50,34,44,76,86,0],[98,16,28,90,102,1]],"Badi green candle pichli red candle ko poora dhak leti hai. Buyers ka zor badhne ka ishara."]];
+let i=0;const show=()=>{const [n,k,m]=cards[i];$('card').classList.remove('flip');$('nm').textContent=$('nm2').textContent=n;$('mean').textContent=m;$('pic').innerHTML=k.map(([x,h,t,b,l,u])=>{const f=u?'#0b8f5a':'#d8402f';return `<path d="M${x} ${h}V${l}" stroke="${f}" stroke-width="4" stroke-linecap="round"/><rect x="${x-17}" y="${t}" width="34" height="${b-t}" rx="3" fill="${f}"/>`}).join('')};show();
+$('card').onclick=()=>$('card').classList.toggle('flip');$('next').onclick=()=>{i=(i+1)%cards.length;show()};
+// Bot connected: server sends Subscribe on the real join request. Bot not connected yet: Subscribe fires on click.
+const store={get(){try{return localStorage.getItem('v')}catch(e){return null}},set(v){try{localStorage.setItem('v',v)}catch(e){}}};let sent=false;
+$('join').onclick=async()=>{const b=$('join');b.disabled=true;$('msg').textContent='Telegram khul raha hai...';let link=TELEGRAM_LINK,wait=0;
+try{const r=await fetch('/api/link',{method:'POST',signal:AbortSignal.timeout(4000),headers:{'content-type':'application/json'},body:JSON.stringify({vid:store.get(),fbclid:new URLSearchParams(location.search).get('fbclid'),fbc:c('_fbc'),fbp:c('_fbp')})});const d=await r.json();if(d.link)link=d.link;if(d.vid)store.set(d.vid);if(d.error==='setup'&&!sent){fbq('track',EVENT);sent=true;wait=350}}catch(e){}
+setTimeout(()=>{location.href=link},wait);setTimeout(()=>{b.disabled=false;$('msg').textContent=''},2000)};
+</script>
+</body></html>
